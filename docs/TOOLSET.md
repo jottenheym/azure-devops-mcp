@@ -370,10 +370,10 @@ List files and folders in a directory within a repository.
 
 ### mcp_ado_repo_commit_files
 
-Commit one or more file changes directly to a repository branch using the Azure DevOps push API. If the target branch does not exist it is automatically created from the repository default branch. Optionally creates a pull request after the push succeeds.
+Commit one or more file changes directly to a repository branch using the Azure DevOps push API. If the target branch does not exist it is automatically created from `targetBranch` (if provided) or the repository default branch. Optionally creates a pull request after the push succeeds.
 
 - **Required**: `project`, `repositoryIdOrName`, `branch`, `commitMessage`, `changes`
-- **Optional**: `createPullRequest`
+- **Optional**: `createPullRequest`, `targetBranch`
 
 #### `changes` array items
 
@@ -414,6 +414,15 @@ Each entry in the `changes` array must include:
 ```
 
 `changeType` values: `1` = add, `2` = edit, `16` = delete. `contentType` values: `0` = rawtext, `1` = base64encoded.
+
+#### `targetBranch` parameter
+
+When `targetBranch` is supplied (e.g. `"develop"`):
+
+- **New branch creation**: the new branch is forked from `targetBranch` instead of the repository default branch.
+- **Pull request**: when `createPullRequest` is `true`, the PR targets `targetBranch` instead of the repository default branch.
+
+When `targetBranch` is omitted the behaviour is identical to before: the repository default branch is used in both cases.
 
 ## Search
 
